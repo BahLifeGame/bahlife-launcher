@@ -1,0 +1,16 @@
+Como instalar o BahLife (beta)
+
+1. Baixe o instalador pelo link:
+   https://github.com/SEU-USUARIO/bahlife-launcher/releases/latest/download/BahLife-Launcher-Setup.exe
+
+2. Abra o arquivo baixado (BahLife-Launcher-Setup.exe).
+
+3. Se aparecer a tela azul "O Windows protegeu o computador":
+   clique em "Mais informações" e depois em "Executar assim mesmo".
+   Isso aparece com programas novos que ainda não têm assinatura digital paga. Não é vírus.
+
+4. O launcher instala sozinho, cria o atalho "BahLife" na área de trabalho e abre.
+   Clique em INSTALAR e espere a barra encher. Depois é só clicar em JOGAR.
+
+Nas próximas vezes, abra pelo atalho "BahLife". Quando sair uma versão nova,
+o botão mostra ATUALIZAR.

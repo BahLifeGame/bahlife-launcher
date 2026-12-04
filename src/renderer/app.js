@@ -5,6 +5,7 @@ const api = window.bahlife;
 const $ = (id) => document.getElementById(id);
 
 const ROTULOS = {
+  ativar: 'Ativar',
   instalar: 'Instalar',
   atualizar: 'Atualizar',
   reparar: 'Reparar',
@@ -72,21 +73,23 @@ function desenhar() {
   const partes = [];
   partes.push(instalada ? `Jogo: ${instalada.versao}` : 'Jogo: não instalado');
   partes.push(`Launcher: ${estado.launcher}`);
+  if (estado.codigo) partes.push(`Código: ${estado.codigo}`);
   $('info-versoes').textContent = partes.join('  •  ');
 
   // Botão principal
   const botao = $('principal');
   $('principal-texto').textContent = ROTULOS[acao] || 'Jogar';
   botao.disabled = trabalhando;
-  botao.classList.toggle('pulsando', acao === 'jogar' || acao === 'atualizar');
+  botao.classList.toggle('pulsando', acao === 'jogar' || acao === 'atualizar' || acao === 'ativar');
 
-  // Reparar: só com o site respondendo e algo instalado
-  $('reparar').disabled = trabalhando || offline || !instalada;
+  // Reparar: só com o site respondendo, algo instalado e o código ativado
+  $('reparar').disabled = trabalhando || offline || !instalada || acao === 'ativar';
 
   // Situação
   if (trabalhando) return;
   progresso(false);
-  if (acao === 'instalar') situacao(`Tudo pronto para instalar a versão ${remota.versao}.`);
+  if (acao === 'ativar') situacao('Para jogar o beta, ative seu código de acesso.');
+  else if (acao === 'instalar') situacao(`Tudo pronto para instalar a versão ${remota.versao}.`);
   else if (acao === 'atualizar') situacao(`Versão nova: ${remota.versao} (você tem a ${instalada.versao}).`);
   else if (acao === 'reparar') situacao('Faltam arquivos do jogo. Clique em Reparar.');
   else if (acao === 'jogar' && offline) situacao('Sem internet, mas dá para jogar a versão instalada.');
@@ -166,6 +169,7 @@ $('principal').addEventListener('click', async () => {
   if (!estado || trabalhando) return;
   const acao = estado.acao;
   if (acao === 'tentar') return carregar(true);
+  if (acao === 'ativar') return abrirCodigo();
   if (acao === 'jogar') {
     const r = await executar(api.jogar, 'Abrindo o BahLife…');
     if (r.ok) {
@@ -191,7 +195,51 @@ $('confirmar-sim').addEventListener('click', async () => {
   if (r.ok) situacao('Jogo reparado! Clique em Jogar.');
 });
 document.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape') $('confirmar').classList.add('escondido');
+  if (e.key === 'Escape') {
+    $('confirmar').classList.add('escondido');
+    fecharCodigo();
+  }
+});
+
+// ---------- Código de acesso ----------
+let ativando = false;
+function abrirCodigo() {
+  $('codigo-erro').textContent = '';
+  $('janela-codigo').classList.remove('escondido');
+  $('campo-codigo').focus();
+}
+function fecharCodigo() {
+  if (!ativando) $('janela-codigo').classList.add('escondido');
+}
+$('codigo-cancelar').addEventListener('click', fecharCodigo);
+$('campo-codigo').addEventListener('input', () => ($('codigo-erro').textContent = ''));
+$('form-codigo').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  if (ativando || trabalhando) return;
+  const codigo = $('campo-codigo').value.trim();
+  if (!codigo) {
+    $('codigo-erro').textContent = 'Digite o código.';
+    return;
+  }
+  ativando = true;
+  $('codigo-ativar').disabled = true;
+  $('codigo-cancelar').disabled = true;
+  $('codigo-ativar').textContent = 'Conferindo…';
+  const r = await api.ativar(codigo);
+  ativando = false;
+  $('codigo-ativar').disabled = false;
+  $('codigo-cancelar').disabled = false;
+  $('codigo-ativar').textContent = 'Ativar';
+  if (!r.ok) {
+    $('codigo-erro').textContent = `${r.erro.titulo}. ${r.erro.texto}`;
+    return;
+  }
+  $('campo-codigo').value = '';
+  fecharCodigo();
+  mostrarErro(null);
+  estado = r.estado;
+  desenhar();
+  if (estado.acao === 'instalar') situacao('Código ativado! Agora é só clicar em Instalar.');
 });
 
 $('erro-fechar').addEventListener('click', () => mostrarErro(null));

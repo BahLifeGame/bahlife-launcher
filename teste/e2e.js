@@ -1,11 +1,12 @@
 // Teste de ponta a ponta com a janela de verdade (para o desenvolvedor).
 // Rodar: npx electron teste/e2e.js -- --fotos=C:\pasta\para\as\fotos
-// Faz: instalar 0.1.0 -> atualizar para 0.2.0 -> hash errado -> sem internet -> Reparar (janelinha) -> Jogar.
+// Faz: código de acesso -> instalar 0.1.0 -> atualizar para 0.2.0 -> hash errado -> sem internet ->
+//      Reparar (janelinha) -> código bloqueado e reativado -> Jogar.
 const path = require('path');
 const fs = require('fs');
 const { spawnSync, execSync } = require('child_process');
 const { app, BrowserWindow } = require('electron');
-const { iniciarSite, PASTA_SITE } = require('./rodar-teste-local');
+const { iniciarSite, PASTA_SITE, CODIGOS } = require('./rodar-teste-local');
 
 const fotos = (process.argv.find((a) => a.startsWith('--fotos=')) || '--fotos=' + path.join(__dirname, 'saida', 'fotos')).slice(8);
 const pastaInstalacao = path.join(__dirname, 'pasta-instalacao');
@@ -46,6 +47,30 @@ async function principal() {
     }
     return false;
   };
+
+  // 0. Código de acesso
+  const tentarCodigo = async (codigo) => {
+    await js(`document.getElementById('campo-codigo').value = ${JSON.stringify(codigo)}; document.getElementById('codigo-ativar').click()`);
+    await espera(150);
+    for (let i = 0; i < 50 && (await js(`document.getElementById('codigo-ativar').disabled`)); i++) await espera(100);
+    return texto('codigo-erro');
+  };
+  confere('botão Ativar (sem código)', await esperarBotao('Ativar'));
+  await espera(600);
+  await foto('0-ativar.png');
+  const semCodigo = await js(`window.bahlife.instalar()`);
+  confere('instalar sem código é recusado', !semCodigo.ok && semCodigo.erro.codigo === 'sem_codigo');
+  await js(`document.getElementById('principal').click()`);
+  await espera(300);
+  confere('janela do código abriu', !(await js(`document.getElementById('janela-codigo').classList.contains('escondido')`)));
+  confere('código errado', (await tentarCodigo('BAH-XXXX-YYYY')).startsWith('Código não encontrado'));
+  await foto('0-codigo-errado.png');
+  confere('código de outro computador', (await tentarCodigo('BAH-TESTE-0002')).startsWith('Este código já foi usado'));
+  confere('código bloqueado', (await tentarCodigo('BAH-TESTE-0003')).startsWith('Este código foi desativado'));
+  await tentarCodigo('bah teste 0001');
+  confere('código certo libera o Instalar', await esperarBotao('Instalar'));
+  confere('código guardado', JSON.parse(fs.readFileSync(path.join(pastaInstalacao, 'acesso.json'))).codigo === 'BAH-TESTE-0001');
+  confere('janela do código fechou', await js(`document.getElementById('janela-codigo').classList.contains('escondido')`));
 
   // 1. Instalar
   confere('botão Instalar', await esperarBotao('Instalar'));
@@ -105,6 +130,21 @@ async function principal() {
   await foto('8-reparar.png');
   await js(`document.getElementById('confirmar-sim').click()`);
   confere('reparou', await esperarBotao('Jogar'));
+
+  // 6b. A equipe bloqueia o código: ao abrir de novo, pede o código outra vez
+  CODIGOS.get('BAHTESTE0001').blocked = true;
+  await js('carregar(true)');
+  confere('código bloqueado tira o acesso', await esperarBotao('Ativar'));
+  confere('aviso de código desativado', (await texto('erro-titulo')) === 'Este código foi desativado', await texto('erro-titulo'));
+  const jogarBloqueado = await js(`window.bahlife.jogar()`);
+  confere('jogar sem código é recusado', !jogarBloqueado.ok && jogarBloqueado.erro.codigo === 'sem_codigo');
+  await foto('8b-bloqueado.png');
+  CODIGOS.get('BAHTESTE0001').blocked = false;
+  await js(`document.getElementById('principal').click()`);
+  await espera(200);
+  await tentarCodigo('BAH-TESTE-0001');
+  confere('mesmo computador reativa o código', await esperarBotao('Jogar'));
+  await foto('8c-com-codigo.png');
 
   // 7. Jogar
   await js(`document.getElementById('principal').click()`);

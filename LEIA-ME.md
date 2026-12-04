@@ -22,6 +22,7 @@ Ou seja: para lançar uma versão nova do BahLife, você **só troca 2 arquivos 
 - [c) Subir o zip e o version.json na Hostinger](#c-subir-o-zip-e-o-versionjson-na-hostinger)
 - [d) Lançar uma atualização nova do jogo](#d-lançar-uma-atualização-nova-do-jogo)
 - [e) Gerar o instalador e pegar o link de download](#e-gerar-o-instalador-e-pegar-o-link-de-download)
+- [Códigos de acesso do beta](#códigos-de-acesso-do-beta)
 - [Atualização do próprio launcher](#atualização-do-próprio-launcher)
 - [Aviso do Windows "O Windows protegeu o computador"](#aviso-do-windows-o-windows-protegeu-o-computador)
 - [Trocar logo, cores, fundo e fontes](#trocar-logo-cores-fundo-e-fontes)
@@ -307,6 +308,41 @@ Dois cliques no `BahLife-Launcher-Setup.exe`. Ele instala sozinho, sem perguntas
 
 ---
 
+## Códigos de acesso do beta
+
+Enquanto o jogo está em teste, **cada testador recebe um código seu** (ex.: `BAH-7K2P-QX9M`). Sem código, o botão grande mostra **ATIVAR** e o launcher não instala nem abre o jogo.
+
+- Na 1ª vez, o código fica **preso ao computador** de quem usou. Em outro computador, ele responde "Este código já foi usado em outro computador".
+- Toda vez que o launcher abre com internet, ele confere o código de novo. Se você **bloquear** um código, o launcher daquela pessoa volta a pedir código.
+- Sem internet, quem já ativou continua jogando.
+- Os códigos ficam no servidor do jogo (Supabase), na tabela `beta_codes`. O launcher só manda o código e um número sorteado do computador (nenhum dado pessoal).
+
+### Ligar no servidor (uma vez só)
+
+Cole o arquivo `supabase/migrations/0015_codigos_beta.sql` (do projeto do jogo) no **SQL Editor** do Supabase e clique em **Run**.
+
+### Criar e cuidar dos códigos (no SQL Editor do Supabase)
+
+| Para | Cole e rode |
+|---|---|
+| Criar 10 códigos (com um lembrete de para quem são) | `select * from beta_create_codes(10, 'Primos');` |
+| Ver todos os códigos e quem já usou | `select * from beta_codes_list();` |
+| Bloquear um código | `select beta_block_code('BAH-7K2P-QX9M');` |
+| Desbloquear | `select beta_unblock_code('BAH-7K2P-QX9M');` |
+| Soltar o computador (o testador trocou de PC) | `select beta_reset_code('BAH-7K2P-QX9M');` |
+
+Mande **um código para cada pessoa**, junto com o link do instalador.
+
+### Limite (para saber)
+
+O código impede quem não foi convidado de instalar **pelo launcher**. Mas o zip do jogo fica num endereço público da Hostinger: quem descobrir esse endereço consegue baixar o zip direto. Para o beta isso basta; não divulgue o endereço do zip.
+
+### Liberar para todo mundo (no lançamento)
+
+Em `src/config.js`, troque `EXIGIR_CODIGO: true` por `false` e gere uma versão nova do launcher (parte **e**).
+
+---
+
 ## Atualização do próprio launcher
 
 **Está incluída e ligada.** Funciona assim:
@@ -339,7 +375,7 @@ Tudo fica na pasta `assets`. Depois de mudar, teste com `npm start` (ou `npm run
 
 - **Logo:** coloque uma imagem `logo.png` (fundo transparente, até ~420 × 150) em `assets`. Ela aparece no lugar do texto "BahLife". Sem o arquivo, aparece o texto.
 - **Cores:** abra `assets/tema.css` no Bloco de Notas e mude os códigos de `:root` (ex.: `--rosa: #ff6fae;`). O amarelo `--destaque` é o do botão principal.
-- **Fundo:** troque `assets/fundo.svg` por outra imagem do mesmo nome, ou coloque `fundo.png` e mude a linha `background-image: url('fundo.svg');` para `url('fundo.png')` no `tema.css`. Tamanho ideal: 960 × 580 (ou o dobro, 1920 × 1160). Deixe a parte de baixo e o lado direito mais "calmos", porque o botão e as novidades ficam ali.
+- **Fundo:** hoje é a splash da turma correndo (`assets/fundo-turma.webp`, a mesma capa do jogo), que já tem o logo desenhado; por isso o logo do launcher fica escondido (linha `.marca { display: none; }` no `tema.css`). Para trocar, ponha a imagem na pasta `assets` e mude a linha `background-image: url('fundo-turma.webp');` no `tema.css`. Tamanho ideal: 1920 × 1080 ou maior. Deixe a parte de baixo e o canto de cima à direita mais "calmos", porque o botão e as novidades ficam ali. O desenho antigo continua em `assets/fundo.svg` (com ele, apague a linha do `.marca` para o logo voltar).
 - **Fonte Tropika:** já está em `assets/fonts/Tropika.otf` (cópia do `Aiyari - Tropika Island Int.otf` da pasta Marca). Para trocar, ponha outro arquivo com o mesmo nome. Os enfeites automáticos da fonte (letras que viram desenhos, como em "Um" e "No") ficam desligados em `src/renderer/estilo.css`.
 - **Ícone:** troque `recursos-build/icon.png` (PNG quadrado de 256 × 256).
 - **Textos da tela:** ficam em `src/renderer/index.html` (slogan, títulos) e `src/renderer/app.js` (mensagens). As mensagens de erro ficam em `src/servico/erros.js`.
@@ -353,6 +389,7 @@ Tudo fica na pasta `assets`. Depois de mudar, teste com `npm start` (ou `npm run
 | Launcher | `C:\Users\<nome>\AppData\Local\Programs\BahLife Launcher` |
 | Jogo | `C:\Users\<nome>\AppData\Local\BahLife\jogo` |
 | Versão instalada | `C:\Users\<nome>\AppData\Local\BahLife\instalado.json` |
+| Código de acesso ativado | `C:\Users\<nome>\AppData\Local\BahLife\acesso.json` (e `aparelho.json`, o número sorteado do computador) |
 
 Nada precisa de senha de administrador.
 
@@ -374,6 +411,10 @@ Nada precisa de senha de administrador.
 | O jogo não está dentro do arquivo baixado | O zip não tem o `BahLife.exe` (ou o campo `exe` tem outro nome). |
 | O arquivo do jogo foi bloqueado por segurança | O zip tem arquivos que tentariam ir para fora da pasta do jogo. Refaça o zip pelo `preparar-versao.ps1`. |
 | O BahLife está aberto | Feche o jogo antes de atualizar ou reparar. |
+| Código não encontrado | O código foi digitado errado, ou não existe na tabela `beta_codes`. |
+| Este código já foi usado em outro computador | Se for a mesma pessoa (trocou de PC), solte o computador com `beta_reset_code`. |
+| Este código foi desativado | O código foi bloqueado com `beta_block_code`. |
+| Não deu para conferir o código agora | O Supabase não respondeu, ou o `0015_codigos_beta.sql` não foi aplicado. |
 | Falta espaço no disco | O jogador precisa liberar espaço (o launcher pede cerca de 2,5× o tamanho do zip). |
 
 ---
@@ -387,5 +428,5 @@ O que o launcher faz para proteger os jogadores:
 - **Proteção contra zip malicioso:** arquivos com `..`, caminho absoluto, letra de disco, link simbólico, nome repetido ou nomes proibidos do Windows são recusados; há limite de tamanho e de quantidade de arquivos.
 - **Só abre o `.exe` do `version.json`**, e só se ele estiver dentro da pasta do jogo.
 - **A tela não tem acesso ao computador:** Electron com `contextIsolation` ligado, `nodeIntegration` desligado, `sandbox` ligado, Content-Security-Policy e nenhuma página da internet carregada dentro da janela.
-- **Sem telemetria e sem coleta de dados.** O launcher só pede ao seu site o `version.json` e o zip (e, para se atualizar, consulta o GitHub). O código é aberto e legível, sem nada ofuscado.
+- **Sem telemetria e sem coleta de dados.** O launcher só pede ao seu site o `version.json` e o zip, confere o código de acesso no servidor do jogo (o código e um número sorteado do computador, nada pessoal) e, para se atualizar, consulta o GitHub. O endereço do servidor dos códigos também é fixo (`src/config.js`) e conferido. O código é aberto e legível, sem nada ofuscado.
 - **Poucas dependências, todas conhecidas:** `yauzl` (abrir zip) e `electron-updater` (atualizar o launcher), além do próprio Electron e do electron-builder (que só gera o instalador).

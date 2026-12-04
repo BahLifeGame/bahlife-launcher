@@ -48,8 +48,14 @@
 }
 
 /* ---------- Imagem de fundo ----------
-   Troque o arquivo assets/fundo.svg, ou mude o nome abaixo (ex.: url('fundo.png')).
-   O tamanho ideal é 960 x 580 (ou maior, na mesma proporção). */
+   Hoje: a splash da turma correndo (assets/fundo-turma.webp, 1920 x 1080).
+   Para trocar, ponha outra imagem na pasta assets e mude o nome abaixo.
+   A imagem cobre a janela inteira (as bordas dos lados são cortadas um pouco).
+   O desenho antigo continua em assets/fundo.svg. */
 .fundo {
-  background-image: url('fundo.svg');
+  background-image: url('fundo-turma.webp');
 }
+
+/* A splash já tem o logo "BAHLIFE" e a frase desenhados nela, então o logo do
+   launcher fica escondido. Com um fundo SEM logo (ex.: fundo.svg), apague a linha abaixo. */
+.marca { display: none; }

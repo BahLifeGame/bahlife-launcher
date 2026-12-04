@@ -11,9 +11,45 @@ const { spawn } = require('child_process');
 const PORTA = 8765;
 const PASTA_SITE = path.join(__dirname, 'saida');
 
+// Códigos de acesso de teste (imitam a função beta_redeem do Supabase).
+// chave (só letras e números) -> { code, device, blocked }
+const CODIGOS = new Map([
+  ['BAHTESTE0001', { code: 'BAH-TESTE-0001', device: null, blocked: false }],
+  ['BAHTESTE0002', { code: 'BAH-TESTE-0002', device: 'outro-computador', blocked: false }],
+  ['BAHTESTE0003', { code: 'BAH-TESTE-0003', device: null, blocked: true }],
+]);
+
+function resgatar(corpo) {
+  const k = String(corpo.p_code || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+  const d = String(corpo.p_device || '');
+  if (!/^[0-9a-f-]{36}$/.test(d)) return { ok: false, error: 'aparelho_invalido' };
+  const c = CODIGOS.get(k);
+  if (!c) return { ok: false, error: 'codigo_invalido' };
+  if (c.blocked) return { ok: false, error: 'codigo_bloqueado' };
+  if (c.device === null) c.device = d;
+  else if (c.device !== d) return { ok: false, error: 'codigo_usado' };
+  return { ok: true, code: c.code };
+}
+
 function iniciarSite(porta = PORTA) {
   const servidor = http.createServer((req, res) => {
     const caminho = decodeURIComponent(new URL(req.url, 'http://x').pathname);
+    if (req.method === 'POST' && caminho === '/rest/v1/rpc/beta_redeem') {
+      if (!req.headers.apikey) {
+        res.writeHead(401).end('{}');
+        return;
+      }
+      let texto = '';
+      req.on('data', (p) => (texto += p));
+      req.on('end', () => {
+        let corpo = {};
+        try {
+          corpo = JSON.parse(texto);
+        } catch {}
+        res.writeHead(200, { 'Content-Type': 'application/json' }).end(JSON.stringify(resgatar(corpo)));
+      });
+      return;
+    }
     if (!caminho.startsWith('/launcher/')) {
       res.writeHead(404).end();
       return;
@@ -48,4 +84,4 @@ if (require.main === module) {
   });
 }
 
-module.exports = { iniciarSite, PASTA_SITE };
+module.exports = { iniciarSite, PASTA_SITE, CODIGOS };

@@ -74,6 +74,26 @@ const MENSAGENS = {
     titulo: 'O Windows não deixou mexer na pasta do jogo',
     texto: 'Feche o jogo, espere alguns segundos e tente de novo. Se continuar, o antivírus pode estar bloqueando: clique em "Reparar jogo".',
   },
+  sem_codigo: {
+    titulo: 'Falta o código de acesso',
+    texto: 'O BahLife está em teste. Clique em "Ativar" e digite o código que a equipe do BahLife mandou para você.',
+  },
+  codigo_invalido: {
+    titulo: 'Código não encontrado',
+    texto: 'Confira se digitou certinho, com as letras e os números (ex.: BAH-7K2P-QX9M).',
+  },
+  codigo_usado: {
+    titulo: 'Este código já foi usado em outro computador',
+    texto: 'Cada código vale para um computador só. Peça um código para a equipe do BahLife.',
+  },
+  codigo_bloqueado: {
+    titulo: 'Este código foi desativado',
+    texto: 'A equipe do BahLife desativou este código. Se acha que é um engano, fale com a equipe.',
+  },
+  servidor_codigos: {
+    titulo: 'Não deu para conferir o código agora',
+    texto: 'O servidor do BahLife não respondeu direito. Espere um pouco e tente de novo.',
+  },
   nao_instalado: {
     titulo: 'O jogo não está instalado completo',
     texto: 'Clique em "Reparar jogo" para baixar tudo de novo.',

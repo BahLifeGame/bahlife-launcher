@@ -85,6 +85,22 @@
     </div>
   </div>
 
+  <!-- Código de acesso do beta -->
+  <div id="janela-codigo" class="cobertura escondido">
+    <form id="form-codigo" class="cartao janelinha" role="dialog" aria-modal="true" aria-labelledby="codigo-titulo" autocomplete="off">
+      <h2 id="codigo-titulo">Código de acesso</h2>
+      <p>O BahLife está em teste. Digite o código que a equipe mandou para você.</p>
+      <input id="campo-codigo" class="campo-codigo" type="text" maxlength="40" spellcheck="false"
+             placeholder="BAH-0000-0000" aria-label="Código de acesso">
+      <div id="codigo-erro" class="codigo-erro" role="alert"></div>
+      <p class="fraco">Cada código vale para um computador só.</p>
+      <div class="janelinha-botoes">
+        <button type="button" id="codigo-cancelar" class="botao-secundario">Cancelar</button>
+        <button type="submit" id="codigo-ativar" class="botao-secundario forte">Ativar</button>
+      </div>
+    </form>
+  </div>
+
   <script src="app.js"></script>
 </body>
 </html>

@@ -11,6 +11,7 @@ function ouvir(canal, funcao) {
 
 contextBridge.exposeInMainWorld('bahlife', {
   estado: (recarregar = false) => ipcRenderer.invoke('estado', Boolean(recarregar)),
+  ativar: (codigo) => ipcRenderer.invoke('ativar', String(codigo || '')),
   instalar: () => ipcRenderer.invoke('instalar'),
   reparar: () => ipcRenderer.invoke('reparar'),
   jogar: () => ipcRenderer.invoke('jogar'),

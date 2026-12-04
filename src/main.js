@@ -7,6 +7,7 @@ const config = require('./config');
 const rede = require('./servico/rede');
 const versao = require('./servico/versao');
 const { Instalacao } = require('./servico/instalacao');
+const { Acesso } = require('./servico/acesso');
 const { paraTela, ErroLauncher } = require('./servico/erros');
 
 // ---------- Opções só para o desenvolvedor (ignoradas no launcher instalado) ----------
@@ -20,8 +21,11 @@ const pastaDeTeste = argumento('pasta-teste');
 
 const enderecoVersao = servidorDeTeste ? new URL('version.json', servidorDeTeste).href : config.ENDERECO_VERSAO;
 
+const servidorCodigos = servidorDeTeste ? new URL(servidorDeTeste).origin : config.SERVIDOR_CODIGOS;
+
 rede.configurar({
   dominiosPermitidos: config.DOMINIOS_PERMITIDOS,
+  dominiosDaApi: [new URL(config.SERVIDOR_CODIGOS).hostname],
   versaoDoLauncher: app.getVersion(),
   servidorDeTeste,
 });
@@ -35,10 +39,14 @@ const instalacao = new Instalacao(pastaBase, {
   maximoArquivos: config.MAXIMO_DE_ARQUIVOS,
 });
 
+const acesso = new Acesso(pastaBase, { servidor: servidorCodigos, chavePublica: config.CHAVE_PUBLICA_CODIGOS });
+const exigirCodigo = config.EXIGIR_CODIGO;
+
 // ---------- Estado ----------
 let janela = null;
 let remota = null; // o version.json do site, já conferido
 let erroRemoto = null; // por que não deu para ler o version.json
+let erroAcesso = null; // o código guardado deixou de valer (ex.: bloqueado pela equipe)
 let ocupado = false;
 let atualizacaoDoLauncher = null;
 let atualizador = null;
@@ -49,8 +57,11 @@ function enviar(canal, dados) {
 
 function estadoAtual() {
   const instalada = instalacao.lerInstalado();
+  const liberado = !exigirCodigo || acesso.liberado();
   let acao;
-  if (remota) {
+  if (!liberado) {
+    acao = 'ativar';
+  } else if (remota) {
     if (!instalada) acao = 'instalar';
     else if (versao.comparar(remota.versao, instalada.versao) !== 0) acao = 'atualizar';
     else if (!instalada.completo) acao = 'reparar';
@@ -65,7 +76,8 @@ function estadoAtual() {
     remota: remota ? { versao: remota.versao } : null,
     novidades: (remota && remota.novidades) || (instalada && instalada.novidades) || '',
     versaoNovidades: (remota && remota.versao) || (instalada && instalada.versao) || '',
-    erro: erroRemoto ? paraTela(erroRemoto) : null,
+    erro: erroAcesso ? paraTela(erroAcesso) : erroRemoto ? paraTela(erroRemoto) : null,
+    codigo: exigirCodigo && liberado ? acesso.salvo().codigo : null,
     launcher: app.getVersion(),
     atualizacaoDoLauncher,
   };
@@ -96,7 +108,12 @@ async function tarefa(fn) {
   }
 }
 
+function exigirAcesso() {
+  if (exigirCodigo && !acesso.liberado()) throw new ErroLauncher('sem_codigo');
+}
+
 async function baixarEInstalar(reparando) {
+  exigirAcesso();
   await consultarSite(); // sempre pega a informação mais nova antes de baixar
   if (!remota) throw erroRemoto;
   const aoProgresso = (p) => enviar('progresso', p);
@@ -120,14 +137,26 @@ function responder(canal, fn) {
 
 responder('estado', async (recarregar) => {
   if (recarregar || (!remota && !erroRemoto)) {
-    if (!ocupado) await consultarSite();
+    if (!ocupado) {
+      const conferencia = exigirCodigo ? acesso.conferir() : Promise.resolve(null);
+      const [, recusa] = await Promise.all([consultarSite(), conferencia]);
+      if (recusa) erroAcesso = recusa;
+    }
   }
   return estadoAtual();
 });
 responder('instalar', () => tarefa(() => baixarEInstalar(false)));
 responder('reparar', () => tarefa(() => baixarEInstalar(true)));
+responder('ativar', (codigo) =>
+  tarefa(async () => {
+    if (typeof codigo !== 'string' || codigo.length > 60) throw new ErroLauncher('codigo_invalido');
+    await acesso.ativar(codigo);
+    erroAcesso = null;
+  })
+);
 responder('jogar', () =>
   tarefa(async () => {
+    exigirAcesso();
     await instalacao.abrirJogo();
     if (config.FECHAR_AO_JOGAR) setTimeout(() => app.quit(), 1500);
     return { fechando: config.FECHAR_AO_JOGAR };

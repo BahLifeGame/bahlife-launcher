@@ -17,6 +17,15 @@ module.exports = {
   TAMANHO_MAXIMO_EXTRAIDO: 16 * 1024 ** 3, // 16 GB
   MAXIMO_DE_ARQUIVOS: 50000,
 
+  // Código de acesso do beta: sem um código válido, o launcher não instala nem abre o jogo.
+  // Os códigos são criados pela equipe no Supabase (veja o LEIA-ME). Para liberar para
+  // todo mundo, mude para false e publique uma versão nova do launcher.
+  EXIGIR_CODIGO: true,
+  // Servidor dos códigos (o mesmo projeto Supabase do jogo) e a chave PÚBLICA dele.
+  // Nunca ponha aqui a chave secreta (sb_secret_...).
+  SERVIDOR_CODIGOS: 'https://qgcqpgtaahdxffltgsav.supabase.co',
+  CHAVE_PUBLICA_CODIGOS: 'sb_publishable_UMENFIUkRF0XZPEX6ZXnFg_tN4hbYb4',
+
   // Fechar o launcher depois de abrir o jogo.
   FECHAR_AO_JOGAR: true,
 

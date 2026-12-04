@@ -1,0 +1,10 @@
+Fontes do launcher
+
+- Poppins (Regular, SemiBold e Bold): textos, menus e botões. Licença livre (OFL.txt).
+- Tropika: títulos e destaques. Coloque aqui o arquivo da fonte com o nome exato:
+
+      Tropika.otf
+
+  Enquanto ele não existir, os títulos usam a Poppins Bold.
+  Confira se a licença da Tropika permite colocar a fonte dentro de um programa
+  (às vezes chamada de licença "app" ou "embedding"), porque ela vai junto no instalador.

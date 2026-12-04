@@ -1,0 +1,54 @@
+/*
+  TEMA DO BAHLIFE LAUNCHER
+  Mude aqui as cores, as fontes e a imagem de fundo.
+  As cores são códigos como #ff6fae (use um site de "color picker" para escolher).
+*/
+
+/* ---------- Fontes (arquivos na pasta assets/fonts) ---------- */
+@font-face {
+  font-family: 'Poppins';
+  src: url('fonts/Poppins-Regular.ttf') format('truetype');
+  font-weight: 400;
+}
+@font-face {
+  font-family: 'Poppins';
+  src: url('fonts/Poppins-SemiBold.ttf') format('truetype');
+  font-weight: 600;
+}
+@font-face {
+  font-family: 'Poppins';
+  src: url('fonts/Poppins-Bold.ttf') format('truetype');
+  font-weight: 700 900;
+}
+/* Tropika: coloque o arquivo em assets/fonts com o nome Tropika.otf.
+   Enquanto ele não existir, os títulos usam a Poppins Bold. */
+@font-face {
+  font-family: 'Tropika';
+  src: url('fonts/Tropika.otf') format('opentype');
+}
+
+:root {
+  /* ---------- Cores ---------- */
+  --tinta: #2b2150;          /* contornos grossos e textos escuros */
+  --azul: #4f8dff;
+  --azul-claro: #9fd0ff;
+  --roxo: #8a5cf6;
+  --lilas: #d4c4ff;
+  --rosa: #ff6fae;
+  --rosa-claro: #ffd0e6;
+  --branco: #ffffff;
+  --destaque: #ffd23f;        /* amarelo: só o botão principal */
+  --destaque-escuro: #f0a500;
+  --erro: #ff5d73;
+
+  /* ---------- Fontes ---------- */
+  --fonte-titulo: 'Tropika', 'Poppins', sans-serif;
+  --fonte-texto: 'Poppins', sans-serif;
+}
+
+/* ---------- Imagem de fundo ----------
+   Troque o arquivo assets/fundo.svg, ou mude o nome abaixo (ex.: url('fundo.png')).
+   O tamanho ideal é 960 x 580 (ou maior, na mesma proporção). */
+.fundo {
+  background-image: url('fundo.svg');
+}

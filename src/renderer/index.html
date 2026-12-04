@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>BahLife Launcher</title>
+  <link rel="stylesheet" href="../../assets/tema.css">
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body class="fundo">
+  <!-- Barra de cima (arrastar a janela por aqui) -->
+  <header class="barra">
+    <div class="barra-nome">BahLife Launcher</div>
+    <div class="barra-botoes">
+      <button id="minimizar" class="botao-janela" title="Minimizar" aria-label="Minimizar">
+        <svg viewBox="0 0 20 20"><path d="M5 10h10"/></svg>
+      </button>
+      <button id="fechar" class="botao-janela fechar" title="Fechar" aria-label="Fechar">
+        <svg viewBox="0 0 20 20"><path d="M6 6l8 8M14 6l-8 8"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Logo -->
+  <section class="marca">
+    <img id="logo-imagem" class="logo-imagem escondido" alt="BahLife">
+    <h1 id="logo-texto" class="logo-texto">BahLife</h1>
+    <div class="slogan">Um mundo para criar!</div>
+  </section>
+
+  <!-- Novidades -->
+  <section class="cartao novidades">
+    <div class="cartao-topo">
+      <h2>Novidades</h2>
+      <span id="versao-novidades" class="pilula escondido"></span>
+    </div>
+    <div id="texto-novidades" class="texto-novidades"></div>
+  </section>
+
+  <!-- Aviso de erro -->
+  <section id="erro" class="erro escondido" role="alert">
+    <div class="erro-icone">!</div>
+    <div class="erro-conteudo">
+      <div id="erro-titulo" class="erro-titulo"></div>
+      <div id="erro-texto" class="erro-texto"></div>
+      <div id="erro-detalhe" class="erro-detalhe"></div>
+    </div>
+    <button id="erro-fechar" class="erro-fechar" aria-label="Fechar aviso">×</button>
+  </section>
+
+  <!-- Parte de baixo: situação, progresso e o botão grande -->
+  <footer class="painel">
+    <div class="situacao">
+      <div id="situacao-texto" class="situacao-texto">Procurando atualizações…</div>
+      <div id="progresso" class="progresso escondido">
+        <div id="progresso-barra" class="progresso-barra"></div>
+      </div>
+      <div class="rodape">
+        <span id="info-versoes"></span>
+        <button id="reparar" class="botao-pequeno">Reparar jogo</button>
+      </div>
+    </div>
+    <button id="principal" class="botao-principal" disabled>
+      <span id="principal-texto">Aguarde</span>
+    </button>
+  </footer>
+
+  <!-- Faixa de atualização do launcher -->
+  <div id="faixa-launcher" class="faixa-launcher escondido">
+    <span id="faixa-launcher-texto"></span>
+    <button id="reiniciar-launcher" class="botao-pequeno claro">Reiniciar agora</button>
+  </div>
+
+  <!-- Confirmação do "Reparar jogo" -->
+  <div id="confirmar" class="cobertura escondido">
+    <div class="cartao janelinha" role="dialog" aria-modal="true" aria-labelledby="confirmar-titulo">
+      <h2 id="confirmar-titulo">Reparar o jogo?</h2>
+      <p>O launcher vai apagar a instalação do jogo e baixar tudo de novo.</p>
+      <p class="fraco">Use isto se o jogo não abrir ou estiver com defeito.</p>
+      <div class="janelinha-botoes">
+        <button id="confirmar-nao" class="botao-secundario">Cancelar</button>
+        <button id="confirmar-sim" class="botao-secundario forte">Reparar</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

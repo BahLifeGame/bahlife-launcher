@@ -1,0 +1,53 @@
+{
+  "name": "bahlife-launcher",
+  "productName": "BahLife Launcher",
+  "version": "1.0.0",
+  "description": "Instala, atualiza e abre o BahLife.",
+  "main": "src/main.js",
+  "author": "BahLife",
+  "license": "UNLICENSED",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "teste": "node teste/rodar-teste-local.js",
+    "testes": "node --test teste/unidade.test.js",
+    "instalador": "electron-builder --win nsis --publish never"
+  },
+  "build": {
+    "appId": "br.com.bahlifegame.launcher",
+    "productName": "BahLife Launcher",
+    "copyright": "BahLife",
+    "directories": {
+      "output": "dist",
+      "buildResources": "recursos-build"
+    },
+    "files": [
+      "src/**/*",
+      "assets/**/*",
+      "package.json"
+    ],
+    "asar": true,
+    "win": {
+      "target": "nsis",
+      "icon": "recursos-build/icon.png",
+      "artifactName": "BahLife-Launcher-Setup.${ext}"
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "createDesktopShortcut": "always",
+      "createStartMenuShortcut": true,
+      "shortcutName": "BahLife",
+      "runAfterFinish": true,
+      "deleteAppDataOnUninstall": false
+    }
+  },
+  "dependencies": {
+    "electron-updater": "^6.8.11",
+    "yauzl": "^3.4.0"
+  },
+  "devDependencies": {
+    "electron": "^45.6.1",
+    "electron-builder": "^26.18.0"
+  }
+}

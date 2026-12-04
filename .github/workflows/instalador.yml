@@ -1,0 +1,64 @@
+# Gera o instalador do BahLife Launcher no Windows.
+#
+# - Ao criar uma tag como v1.0.0, gera o instalador e publica num GitHub Release
+#   (o launcher dos jogadores se atualiza sozinho a partir dali).
+# - Pelo botão "Run workflow" (aba Actions), gera o instalador sem publicar:
+#   ele fica para baixar na própria página da execução, em "Artifacts".
+
+name: Gerar instalador
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - name: Baixar o código
+        uses: actions/checkout@v4
+
+      - name: Preparar o Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Instalar as dependências
+        run: npm ci
+
+      - name: Rodar os testes
+        run: npm run testes
+
+      - name: Dizer ao instalador onde ficam as atualizações (este repositório)
+        shell: bash
+        run: echo "GITHUB_PUBLICAR=-c.publish.provider=github -c.publish.owner=${{ github.repository_owner }} -c.publish.repo=${{ github.event.repository.name }} -c.publish.releaseType=release" >> "$GITHUB_ENV"
+
+      - name: Usar a versão da tag (v1.2.3 -> 1.2.3)
+        if: startsWith(github.ref, 'refs/tags/v')
+        shell: bash
+        run: npm version "${GITHUB_REF_NAME#v}" --no-git-tag-version --allow-same-version
+
+      - name: Gerar e publicar no GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        shell: bash
+        run: npx electron-builder --win nsis --publish always $GITHUB_PUBLICAR
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Gerar sem publicar (execução manual)
+        if: ${{ !startsWith(github.ref, 'refs/tags/v') }}
+        shell: bash
+        run: npx electron-builder --win nsis --publish never $GITHUB_PUBLICAR
+
+      - name: Guardar o instalador na página da execução
+        uses: actions/upload-artifact@v4
+        with:
+          name: BahLife-Launcher-Setup
+          path: dist/BahLife-Launcher-Setup.exe
+          if-no-files-found: error

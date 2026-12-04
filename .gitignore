@@ -1,0 +1,6 @@
+node_modules/
+dist/
+teste/saida/
+teste/pasta-instalacao/
+publicar/
+*.log

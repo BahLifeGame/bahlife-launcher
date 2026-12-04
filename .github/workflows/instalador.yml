@@ -44,6 +44,15 @@ jobs:
         shell: bash
         run: npm version "${GITHUB_REF_NAME#v}" --no-git-tag-version --allow-same-version
 
+      # Cria a página da versão ANTES de enviar os arquivos. Sem isso, o envio em paralelo
+      # às vezes cria duas versões com a mesma etiqueta e o link de download quebra.
+      - name: Criar a versão no GitHub Releases
+        if: startsWith(github.ref, 'refs/tags/v')
+        shell: bash
+        run: gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1 || gh release create "$GITHUB_REF_NAME" --title "${GITHUB_REF_NAME#v}" --notes "BahLife Launcher ${GITHUB_REF_NAME#v}"
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
       - name: Gerar e publicar no GitHub Release
         if: startsWith(github.ref, 'refs/tags/v')
         shell: bash

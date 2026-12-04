@@ -340,7 +340,7 @@ Tudo fica na pasta `assets`. Depois de mudar, teste com `npm start` (ou `npm run
 - **Logo:** coloque uma imagem `logo.png` (fundo transparente, até ~420 × 150) em `assets`. Ela aparece no lugar do texto "BahLife". Sem o arquivo, aparece o texto.
 - **Cores:** abra `assets/tema.css` no Bloco de Notas e mude os códigos de `:root` (ex.: `--rosa: #ff6fae;`). O amarelo `--destaque` é o do botão principal.
 - **Fundo:** troque `assets/fundo.svg` por outra imagem do mesmo nome, ou coloque `fundo.png` e mude a linha `background-image: url('fundo.svg');` para `url('fundo.png')` no `tema.css`. Tamanho ideal: 960 × 580 (ou o dobro, 1920 × 1160). Deixe a parte de baixo e o lado direito mais "calmos", porque o botão e as novidades ficam ali.
-- **Fonte Tropika:** coloque o arquivo em `assets/fonts` com o nome **`Tropika.otf`**. Os títulos passam a usar ela na hora. Encontrei no seu PC a fonte em `Documents\BahLife\Marca\Tropika_Island\` (o arquivo `Aiyari - Tropika Island Int.otf` é o mesmo que as fotos promocionais usam); confira se a licença permite colocar a fonte dentro de um programa, porque ela vai junto no instalador.
+- **Fonte Tropika:** já está em `assets/fonts/Tropika.otf` (cópia do `Aiyari - Tropika Island Int.otf` da pasta Marca). Para trocar, ponha outro arquivo com o mesmo nome. Os enfeites automáticos da fonte (letras que viram desenhos, como em "Um" e "No") ficam desligados em `src/renderer/estilo.css`.
 - **Ícone:** troque `recursos-build/icon.png` (PNG quadrado de 256 × 256).
 - **Textos da tela:** ficam em `src/renderer/index.html` (slogan, títulos) e `src/renderer/app.js` (mensagens). As mensagens de erro ficam em `src/servico/erros.js`.
 

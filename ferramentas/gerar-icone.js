@@ -13,7 +13,7 @@ html,body { margin:0; width:256px; height:256px; background:transparent; overflo
 .q { position:absolute; inset:8px; border-radius:62px; border:12px solid #2b2150;
   background: linear-gradient(160deg, #6aa8ff 0%, #8a5cf6 55%, #ff6fae 100%);
   box-shadow: inset 0 -14px 0 rgba(43,33,80,.25), inset 0 10px 0 rgba(255,255,255,.35); }
-.b { position:absolute; left:0; right:0; top:22px; text-align:center; font-family:T,P; font-weight:700;
+.b { position:absolute; left:0; right:0; top:22px; text-align:center; font-family:T,P; font-weight:400; font-synthesis:none;
   font-size:178px; line-height:1; color:#fff;
   text-shadow: 7px 0 0 #2b2150,-7px 0 0 #2b2150,0 7px 0 #2b2150,0 -7px 0 #2b2150,5px 5px 0 #2b2150,-5px 5px 0 #2b2150,5px -5px 0 #2b2150,-5px -5px 0 #2b2150,
     8px 11px 0 #ff6fae, 9px 16px 0 #2b2150; }

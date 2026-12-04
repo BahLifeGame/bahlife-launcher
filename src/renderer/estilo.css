@@ -76,8 +76,9 @@ button:focus-visible { outline: 4px solid var(--branco); outline-offset: 3px; }
 .logo-texto {
   margin: 0;
   font-family: var(--fonte-titulo);
-  font-weight: 800;
-  font-size: 92px;
+  font-weight: 400;
+  font-synthesis: none;
+  font-size: 112px;
   line-height: 1.05;
   letter-spacing: 1px;
   color: var(--branco);
@@ -94,8 +95,9 @@ button:focus-visible { outline: 4px solid var(--branco); outline-offset: 3px; }
   margin-left: 6px;
   padding: 8px 22px;
   font-family: var(--fonte-titulo);
-  font-weight: 700;
-  font-size: 20px;
+  font-weight: 400;
+  font-synthesis: none;
+  font-size: 25px;
   color: var(--branco);
   background: var(--roxo);
   border: 4px solid var(--tinta);
@@ -125,8 +127,9 @@ button:focus-visible { outline: 4px solid var(--branco); outline-offset: 3px; }
 .cartao h2 {
   margin: 0;
   font-family: var(--fonte-titulo);
-  font-size: 24px;
-  font-weight: 800;
+  font-size: 30px;
+  font-weight: 400;
+  font-synthesis: none;
   color: var(--roxo);
 }
 .pilula {
@@ -288,9 +291,10 @@ button:focus-visible { outline: 4px solid var(--branco); outline-offset: 3px; }
   background: linear-gradient(180deg, #ffe680 0%, var(--destaque) 55%, #ffc21a 100%);
   box-shadow: 0 9px 0 var(--tinta), inset 0 -8px 0 var(--destaque-escuro), inset 0 6px 0 rgba(255, 255, 255, 0.55);
   font-family: var(--fonte-titulo);
-  font-weight: 800;
-  font-size: 34px;
-  letter-spacing: 1px;
+  font-weight: 400;
+  font-synthesis: none;
+  font-size: 44px;
+  letter-spacing: 2px;
   color: var(--tinta);
   text-transform: uppercase;
   transition: transform 0.08s, box-shadow 0.08s, filter 0.15s;
@@ -356,3 +360,9 @@ button:focus-visible { outline: 4px solid var(--branco); outline-offset: 3px; }
 }
 .botao-secundario.forte { background: var(--rosa); color: var(--branco); }
 .botao-secundario:active { transform: translateY(4px); box-shadow: 0 0 0 var(--tinta); }
+
+/* A Tropika troca pares de letras por enfeites ("Um", "No"); aqui fica a letra normal. */
+.logo-texto, .slogan, .cartao h2, .botao-principal {
+  font-variant-ligatures: none;
+  font-feature-settings: "liga" 0, "clig" 0, "calt" 0, "dlig" 0, "hlig" 0, "salt" 0;
+}

@@ -278,10 +278,10 @@ Acompanhe na aba **Actions** do repositório (leva uns 5 a 10 minutos). Bolinha 
 
 ### 3. O link para mandar aos jogadores
 
-Este link **sempre** baixa a versão mais nova do instalador (troque `SEU-USUARIO` e `NOME-DO-REPOSITORIO`):
+Este link **sempre** baixa a versão mais nova do instalador:
 
 ```
-https://github.com/SEU-USUARIO/NOME-DO-REPOSITORIO/releases/latest/download/BahLife-Launcher-Setup.exe
+https://github.com/BahLifeGame/bahlife-launcher/releases/latest/download/BahLife-Launcher-Setup.exe
 ```
 
 Você pode colocar esse link num botão "Baixar" no bahlifegame.com.br.

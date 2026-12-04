@@ -1,7 +1,7 @@
 Como instalar o BahLife (beta)
 
 1. Baixe o instalador pelo link:
-   https://github.com/SEU-USUARIO/bahlife-launcher/releases/latest/download/BahLife-Launcher-Setup.exe
+   https://github.com/BahLifeGame/bahlife-launcher/releases/latest/download/BahLife-Launcher-Setup.exe
 
 2. Abra o arquivo baixado (BahLife-Launcher-Setup.exe).
 
